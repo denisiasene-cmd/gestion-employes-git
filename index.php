@@ -37,10 +37,28 @@ $employes = [
     ]
 ];
 }
+function recuperer($employes): array {
 
+    $tabrecupe = [];
 
+    for ($i = 0; $i < count($employes); $i++) {
 
+        $existe = true;
 
+        for ($j = $i - 1; $j >= 0; $j--) {
 
+            if ($employes[$i]["departement"]["code"] === $employes[$j]["departement"]["code"]) {
+                $existe = false;
+                break;
+            }
+        }
+
+        if ($existe) {
+            $tabrecupe[] = $employes[$i];
+        }
+    }
+
+    return $tabrecupe;
+}
 
 
